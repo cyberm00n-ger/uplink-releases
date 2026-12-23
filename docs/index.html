@@ -3,7 +3,32 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Uplink — Modern SFTP, FTPS, FTP & S3 Workspace for the AI Era</title>
+    <title>Uplink — File transfer, refined.</title>
+    <meta
+      name="description"
+      content="One calm workspace for SFTP, FTPS, FTP and S3 — with Git-style diffs, 1-click rollbacks, Touch ID lock, and a local MCP server for Claude, Cursor & Codex."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Uplink — File transfer, refined." />
+    <meta
+      property="og:description"
+      content="One calm workspace for SFTP, FTPS, FTP and S3 — with diffs, rollbacks, Touch ID lock, and a local MCP server for macOS & Linux."
+    />
+    <meta
+      property="og:image"
+      content="https://cyberm00n-ger.github.io/uplink-releases/og-image.png"
+    />
+    <meta property="og:url" content="https://cyberm00n-ger.github.io/uplink-releases/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Uplink — File transfer, refined." />
+    <meta
+      name="twitter:description"
+      content="One calm workspace for SFTP, FTPS, FTP and S3 — with diffs, rollbacks, Touch ID lock, and a local MCP server."
+    />
+    <meta
+      name="twitter:image"
+      content="https://cyberm00n-ger.github.io/uplink-releases/og-image.png"
+    />
     <link rel="icon" type="image/png" href="./icon.png" />
     <style>
       :root {
@@ -33,12 +58,12 @@
         inset: 0;
         background:
           radial-gradient(ellipse 80% 55% at 50% -10%, rgba(139, 92, 246, 0.28), transparent 65%),
-          linear-gradient(180deg, rgba(8, 7, 13, 0.55) 0%, rgba(8, 7, 13, 0.92) 70%, #08070d 100%),
+          linear-gradient(180deg, rgba(8, 7, 13, 0.58) 0%, rgba(8, 7, 13, 0.94) 68%, #08070d 100%),
           url('./rift-violet.jpg') center/cover no-repeat;
         z-index: -1;
       }
       .wrap {
-        max-width: 1020px;
+        max-width: 1060px;
         margin: 0 auto;
         padding: 28px 24px 80px;
       }
@@ -46,7 +71,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding-bottom: 56px;
+        padding-bottom: 48px;
       }
       .brand {
         display: flex;
@@ -79,14 +104,14 @@
       }
       .hero {
         text-align: center;
-        max-width: 720px;
-        margin: 0 auto 56px;
+        max-width: 740px;
+        margin: 0 auto 44px;
       }
       .hero-icon {
-        width: 84px;
-        height: 84px;
+        width: 80px;
+        height: 80px;
         border-radius: 20px;
-        margin-bottom: 22px;
+        margin-bottom: 20px;
         box-shadow: 0 20px 50px rgba(124, 58, 237, 0.35);
       }
       .pill {
@@ -100,20 +125,20 @@
         color: var(--accent-bright);
         font-size: 12px;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
       }
       h1 {
         font-size: clamp(36px, 6vw, 56px);
         line-height: 1.06;
         letter-spacing: -0.03em;
         font-weight: 700;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
       }
       .sub {
         font-size: 17px;
         line-height: 1.55;
         color: var(--muted);
-        margin-bottom: 30px;
+        margin-bottom: 28px;
       }
       .cta-grid {
         display: flex;
@@ -156,41 +181,80 @@
         color: var(--muted);
         opacity: 0.85;
       }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 14px;
-        margin-top: 24px;
+      .hero-shot {
+        margin: 0 auto 64px;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
       }
-      .card {
+      .hero-shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .section-title {
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        margin-bottom: 18px;
+      }
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+        gap: 18px;
+        margin-bottom: 56px;
+      }
+      .feature-card {
         background: var(--panel);
         border: 1px solid var(--border);
         border-radius: 16px;
-        padding: 20px;
+        overflow: hidden;
         backdrop-filter: blur(14px);
       }
-      .card h3 {
-        font-size: 15px;
-        font-weight: 600;
-        margin-bottom: 7px;
-        color: var(--text);
+      .feature-card img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       }
-      .card p {
+      .feature-body {
+        padding: 18px 20px 20px;
+      }
+      .feature-body h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .feature-body p {
         font-size: 13.5px;
         line-height: 1.55;
         color: var(--muted);
       }
-      .badge {
-        display: inline-block;
-        font-size: 10.5px;
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        color: var(--accent-bright);
-        margin-bottom: 10px;
+      .themes-box {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        margin-bottom: 56px;
+      }
+      .themes-box img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .themes-caption {
+        padding: 14px 20px;
+        font-size: 13px;
+        color: var(--muted);
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
       }
       footer {
-        margin-top: 64px;
+        margin-top: 48px;
         padding-top: 24px;
         border-top: 1px solid rgba(255, 255, 255, 0.08);
         display: flex;
@@ -204,6 +268,11 @@
         color: var(--accent-bright);
         text-decoration: none;
       }
+      @media (max-width: 600px) {
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
   </head>
   <body>
@@ -215,6 +284,7 @@
           <span>Uplink</span>
         </a>
         <div class="nav-links">
+          <a href="#features">Features</a>
           <a href="https://github.com/cyberm00n-ger/uplink-releases/releases">Releases</a>
           <a href="https://github.com/cyberm00n-ger/uplink-releases/issues">Issues</a>
           <a href="https://github.com/cyberm00n-ger/uplink-releases">GitHub</a>
@@ -223,11 +293,11 @@
 
       <section class="hero">
         <img class="hero-icon" src="./icon.png" alt="Uplink Icon" />
-        <div class="pill" id="version-pill">Latest Release · macOS & Linux</div>
-        <h1>File transfers, refined for the AI era.</h1>
+        <div class="pill" id="version-pill">v0.9.3 · macOS & Linux</div>
+        <h1>File transfer, refined.</h1>
         <p class="sub">
-          A calm, Touch-ID-locked workspace for SFTP, FTPS, FTP & S3 — with Git-style inline diffs,
-          1-click rollbacks, and a built-in local MCP server for Claude, Cursor & Codex.
+          One calm workspace for SFTP, FTPS, FTP and S3 — with Git-style diffs, 1-click rollbacks,
+          Touch ID lock, and a local MCP server for Claude, Cursor, Antigravity & Codex.
         </p>
 
         <div class="cta-grid">
@@ -263,60 +333,68 @@
         <div class="meta">Apple Developer ID signed & notarized · Automatic in-app updates</div>
       </section>
 
-      <section class="grid">
-        <div class="card">
-          <span class="badge">AI Gateway</span>
-          <h3>Built-in Local MCP Server</h3>
-          <p>
-            Connect Claude Code, Cursor, Antigravity & Codex over localhost with Read-Only or
-            Human-in-the-Loop Write Approval — without ever exposing credentials.
-          </p>
-        </div>
-        <div class="card">
-          <span class="badge">Security</span>
-          <h3>Touch ID & Lockdown Mode</h3>
-          <p>
-            Protect saved servers with native macOS Touch ID, salted scrypt passcode, OS Keychain
-            encryption, SSH Host-Key verification, and auto-lock.
-          </p>
-        </div>
-        <div class="card">
-          <span class="badge">Workflow</span>
-          <h3>Git-Style Diff & 1-Click Rollback</h3>
-          <p>
-            Review inline code diffs before syncing with exclude filters, and automatically snapshot
-            remote files before overwriting so bad deploys roll back in one click.
-          </p>
-        </div>
-        <div class="card">
-          <span class="badge">Safety</span>
-          <h3>Production-Guard & Tags</h3>
-          <p>
-            Tag servers as DEV, STAGING, or PROD with color-coded badges, top-edge warning borders,
-            and extra confirmation before deleting live files.
-          </p>
-        </div>
-        <div class="card">
-          <span class="badge">Performance</span>
-          <h3>Parallel Streams & Resume</h3>
-          <p>
-            Up to 6× parallel transfers on SFTP & S3, configurable bandwidth limits, partial
-            transfer resume, and overwrite conflict resolution.
-          </p>
-        </div>
-        <div class="card">
-          <span class="badge">Pro Tools</span>
-          <h3>SSH Agent, ProxyJump & Shell</h3>
-          <p>
-            Works with 1Password SSH Agent & bastion hosts, opens remote files in your external
-            editor with auto-upload on save, and includes a built-in SSH shell.
-          </p>
-        </div>
+      <div class="hero-shot">
+        <img src="./assets/hero.webp" alt="Uplink workspace" />
+      </div>
+
+      <h2 class="section-title" id="features">Built for modern deploys</h2>
+      <section class="feature-grid">
+        <article class="feature-card">
+          <img src="./assets/diff.webp" alt="Line-by-line diff before syncing" />
+          <div class="feature-body">
+            <h3>See the diff before you sync</h3>
+            <p>
+              Compare local and remote files line by line, then upload only what changed. Exclude
+              filters work like a <code>.gitignore</code>.
+            </p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <img src="./assets/agents.webp" alt="AI agent write approval modal" />
+          <div class="feature-body">
+            <h3>Your AI agent asks, you approve</h3>
+            <p>
+              Connect Claude Code, Cursor, Antigravity or Codex over the local MCP server. Agents
+              never see passwords, and every write or delete waits for your OK.
+            </p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <img src="./assets/rollbacks.webp" alt="1-click rollback snapshots" />
+          <div class="feature-body">
+            <h3>Undo a bad deploy</h3>
+            <p>
+              Uplink snapshots remote files automatically before overwriting them. One click on
+              Restore brings the old version back.
+            </p>
+          </div>
+        </article>
+        <article class="feature-card">
+          <img src="./assets/lock.webp" alt="Touch ID and passcode lock screen" />
+          <div class="feature-body">
+            <h3>Locked until it's you</h3>
+            <p>
+              Protect all saved servers with Touch ID or a salted scrypt passcode. Auto-locks on
+              inactivity or when your Mac sleeps.
+            </p>
+          </div>
+        </article>
       </section>
 
+      <h2 class="section-title">13 curated themes</h2>
+      <div class="themes-box">
+        <img src="./assets/themes.webp" alt="Uplink themes showcase" />
+        <div class="themes-caption">
+          <span>Rift Violet, Nordic Fjord, Kyoto Mist, Hermes & 9 more</span>
+          <span>English & Deutsch · SF Pro, Inter & Geist</span>
+        </div>
+      </div>
+
       <footer>
-        <span>Uplink — macOS & Linux</span>
-        <a href="https://github.com/cyberm00n-ger/uplink-releases">github.com/cyberm00n-ger/uplink-releases</a>
+        <span>Uplink — Built by Sebastian Haas</span>
+        <a href="https://github.com/cyberm00n-ger/uplink-releases"
+          >github.com/cyberm00n-ger/uplink-releases</a
+        >
       </footer>
     </div>
 

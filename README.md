@@ -1,94 +1,102 @@
 <div align="center">
 
-<img src="./assets/icon.png" alt="Uplink Logo" width="112" height="112" />
+<img src="./assets/icon.png" alt="Uplink app icon" width="96" height="96" />
 
 # Uplink
 
-**The modern, Touch-ID-locked SFTP, FTPS, FTP & S3 workspace built for the AI era.**  
-Fast dual-pane file transfers, Git-style inline diffs, 1-click rollbacks, and a built-in local MCP server — for **macOS** & **Linux**.
+**File transfer, refined.**<br />One calm workspace for SFTP, FTPS, FTP and S3, with diffs, rollbacks and a local MCP server.
 
-<p>
-  <a href="https://github.com/cyberm00n-ger/uplink-releases/releases/latest">
-    <img src="https://img.shields.io/github/v/release/cyberm00n-ger/uplink-releases?style=for-the-badge&color=a78bfa&label=Latest%20Release" alt="Latest Release" />
-  </a>
-  <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%26%20Intel-18181b?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Apple Silicon & Intel" />
-  <img src="https://img.shields.io/badge/Linux-AppImage%20%26%20.deb-18181b?style=for-the-badge&logo=linux&logoColor=white" alt="Linux AppImage & deb" />
-  <img src="https://img.shields.io/badge/Apple-Signed%20%26%20Notarized-10b981?style=for-the-badge" alt="Apple Signed & Notarized" />
-  <img src="https://img.shields.io/badge/MCP-Built--in%20AI%20Gateway-7c3aed?style=for-the-badge" alt="Built-in MCP Server" />
-</p>
+<a href="https://github.com/cyberm00n-ger/uplink-releases/releases/latest"><img src="https://img.shields.io/github/v/release/cyberm00n-ger/uplink-releases?style=flat-square&color=7c3aed&label=release" alt="Latest release" /></a> <img src="https://img.shields.io/badge/macOS-signed%20%26%20notarized-18181b?style=flat-square&logo=apple&logoColor=white" alt="macOS, signed and notarized" /> <img src="https://img.shields.io/badge/Linux-AppImage%20%26%20.deb-18181b?style=flat-square&logo=linux&logoColor=white" alt="Linux, AppImage and .deb" />
+
+[**Download**](#download) · [Features](#features) · [MCP server](#mcp-server) · [Security](#security) · [Website](https://cyberm00n-ger.github.io/uplink-releases/)
 
 <br />
 
-### Download Uplink
+<img src="./assets/hero.webp" alt="Uplink uploading several files in parallel to a production server over SFTP" width="100%" />
+
+</div>
+
+## Download
+
+| Platform | Works on | File |
+| :--- | :--- | :--- |
+| **macOS**, Apple Silicon | M1 and newer | [Uplink-0.9.3-arm64.dmg](https://github.com/cyberm00n-ger/uplink-releases/releases/download/v0.9.3/Uplink-0.9.3-arm64.dmg) |
+| **macOS**, Intel | x86_64 | [Uplink-0.9.3.dmg](https://github.com/cyberm00n-ger/uplink-releases/releases/download/v0.9.3/Uplink-0.9.3.dmg) |
+| **Linux**, AppImage | x86_64, updates itself | [Uplink-0.9.3.AppImage](https://github.com/cyberm00n-ger/uplink-releases/releases/download/v0.9.3/Uplink-0.9.3.AppImage) |
+| **Linux**, .deb | Ubuntu, Debian, Mint, Pop!_OS | [uplink_0.9.3_amd64.deb](https://github.com/cyberm00n-ger/uplink-releases/releases/download/v0.9.3/uplink_0.9.3_amd64.deb) |
+
+Older versions are on the [releases page](https://github.com/cyberm00n-ger/uplink-releases/releases).
+
+<details>
+<summary><b>Installation steps</b></summary>
+
+**macOS:** Open the `.dmg` and drag Uplink into Applications. Later updates install from **Settings → Updates**.
+
+**Linux, AppImage** (recommended, because it updates itself):
+
+```bash
+chmod +x Uplink-0.9.3.AppImage
+./Uplink-0.9.3.AppImage
+```
+
+**Linux, .deb:**
+
+```bash
+sudo dpkg -i uplink_0.9.3_amd64.deb
+```
+
+</details>
+
+## Features
 
 <table>
   <tr>
-    <td align="center" width="25%">
-      <strong>macOS (Apple Silicon)</strong><br />
-      <sub>M1 / M2 / M3 / M4 · Signed & Notarized</sub><br /><br />
-      <a href="https://github.com/cyberm00n-ger/uplink-releases/releases/download/v0.9.3/Uplink-0.9.3-arm64.dmg">
-        <img src="https://img.shields.io/badge/Download_.dmg-arm64-a78bfa?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Apple Silicon" />
-      </a>
+    <td width="50%" valign="top">
+      <img src="./assets/diff.webp" alt="Changes view with a line-by-line diff of checkout.js" width="100%" />
+      <h3>See the diff before you sync</h3>
+      <p>Compare local and remote files line by line, then upload only what changed. Exclude filters work like a <code>.gitignore</code>.</p>
     </td>
-    <td align="center" width="25%">
-      <strong>macOS (Intel)</strong><br />
-      <sub>x86_64 · Signed & Notarized</sub><br /><br />
-      <a href="https://github.com/cyberm00n-ger/uplink-releases/releases/download/v0.9.3/Uplink-0.9.3.dmg">
-        <img src="https://img.shields.io/badge/Download_.dmg-x64-6366f1?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Intel" />
-      </a>
+    <td width="50%" valign="top">
+      <img src="./assets/agents.webp" alt="Dialog asking to approve a file write requested by an AI agent" width="100%" />
+      <h3>Your AI agent asks, you approve</h3>
+      <p>Connect Claude Code, Cursor, Antigravity or Codex through the local MCP server. Every write or delete waits for your OK.</p>
     </td>
-    <td align="center" width="25%">
-      <strong>Linux (AppImage)</strong><br />
-      <sub>Universal · Auto-Updates</sub><br /><br />
-      <a href="https://github.com/cyberm00n-ger/uplink-releases/releases/download/v0.9.3/Uplink-0.9.3.AppImage">
-        <img src="https://img.shields.io/badge/Download_.AppImage-x64-10b981?style=for-the-badge&logo=linux&logoColor=white" alt="Download Linux AppImage" />
-      </a>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="./assets/rollbacks.webp" alt="Rollbacks panel listing file snapshots with Restore buttons" width="100%" />
+      <h3>Undo a bad deploy</h3>
+      <p>Uplink snapshots remote files before overwriting them. One click on Restore brings the old version back.</p>
     </td>
-    <td align="center" width="25%">
-      <strong>Linux (.deb)</strong><br />
-      <sub>Ubuntu / Debian / Mint / Pop!_OS</sub><br /><br />
-      <a href="https://github.com/cyberm00n-ger/uplink-releases/releases/download/v0.9.3/uplink_0.9.3_amd64.deb">
-        <img src="https://img.shields.io/badge/Download_.deb-amd64-3b82f6?style=for-the-badge&logo=debian&logoColor=white" alt="Download Linux deb" />
-      </a>
+    <td width="50%" valign="top">
+      <img src="./assets/lock.webp" alt="Uplink lock screen asking for the workspace password" width="100%" />
+      <h3>Locked until it's you</h3>
+      <p>Protect all saved servers with Touch ID or a passcode. Uplink can lock itself after inactivity or when your Mac sleeps.</p>
     </td>
   </tr>
 </table>
 
-<sub>
-  <a href="https://github.com/cyberm00n-ger/uplink-releases/releases">All Releases & Checksums</a> ·
-  <a href="https://cyberm00n-ger.github.io/uplink-releases/">Download Website</a> ·
-  <a href="https://github.com/cyberm00n-ger/uplink-releases/issues">Report an Issue</a>
-</sub>
+### More features
 
-</div>
-
----
-
-## Why Uplink?
-
-Traditional FTP clients either look stuck in 2005 or lack modern security and AI-era workflows. **Uplink** combines a calm, Linear/Raycast-inspired interface with pro-grade transfer performance, hardware-backed security, and native AI agent integration.
-
-### Highlights
-
-| Feature | Description |
+| Area | What you get |
 | :--- | :--- |
-| **Multi-Protocol Engine** | Native support for **FTP**, **FTPS** (TLS + self-signed cert toggle), **SFTP** (Password, SSH Key, **SSH Agent**, **ProxyJump**), and **S3 / Cloudflare R2 / MinIO**. |
-| **Built-in Local MCP Server** | Connect **Claude Code, Cursor, Antigravity & Codex** to your active server tabs over `127.0.0.1` — with **Read-Only** mode or **Human-in-the-Loop Write Approval**. Agents never see passwords or SSH keys. |
-| **Touch ID & Lockdown Mode** | Lock your entire server vault with native **macOS Touch ID** + salted `scrypt` fallback passcode, auto-lock timer, and sleep lock. |
-| **Git-Style Inline Diff & Sync** | Inspect line-by-line diffs between local and remote files before syncing, with customizable `.gitignore`-style exclude filters. |
-| **Production-Guard & Tags** | Tag servers as `DEV`, `STAGING`, or `PROD` with color-coded badges, top-edge warning bars, and extra confirmation before deleting on live servers. |
-| **1-Click Safe Rollbacks** | Automatically snapshots remote files before overwriting — roll back a bad deploy in a single click from the Rollbacks dock. |
-| **Fast Parallel Transfers** | Up to **6× parallel streams** on SFTP & S3, configurable bandwidth throttling, transfer resume, and an overwrite conflict resolver (*Overwrite / Skip / If Newer / Resume / Apply to All*). |
-| **External Editor & Quick Edit** | Built-in Quick Editor (`Space`, `⌘F` find, `⌘S` save) + **Open in External Editor** (VS Code, Cursor, Zed) with live auto-upload on save. |
-| **Integrated SSH Shell & Search** | Run remote shell commands right from the dock (`SSH Shell`) and recursively search remote subdirectories (`⌘⇧F`). |
-| **Effortless Migration** | 1-click import from **`~/.ssh/config`** (including `ProxyJump` & `IdentityFile`) and **FileZilla (`sitemanager.xml`)**. |
-| **Modern Workspace** | Multi-tab sessions (double-click to rename), drag-and-drop server folders, `⌘K` Command Palette, 13 curated themes (*Rift Violet* + 6 *Atmospheres* + 6 *Minimal*), DE/EN localization, and native macOS Menu Bar Tray. |
+| **Protocols** | SFTP (password, SSH key, SSH agent, ProxyJump), FTPS, FTP, and S3 including Cloudflare R2 and MinIO |
+| **Transfers** | Up to 6 parallel streams on SFTP and S3, bandwidth limits, resume, and a choice for every conflict: overwrite, skip, if newer or resume |
+| **Production guard** | Tag servers as `DEV`, `STAGING` or `PROD`. Live servers get a red bar and an extra confirmation before deletes |
+| **Editing** | Quick Editor (`Space`), or open files in VS Code, Cursor or Zed and upload on save |
+| **Shell and search** | Run remote commands in the built-in SSH shell and search subfolders with `⌘⇧F` |
+| **Import** | Bring servers over from `~/.ssh/config` and FileZilla (`sitemanager.xml`) |
+| **Workspace** | Tabs, server folders, favorites, a `⌘K` command palette and a macOS menu bar icon, in English and German |
 
----
+### 13 themes
 
-## Built-in MCP Server (AI Gateway)
+<img src="./assets/themes.webp" alt="Uplink in four themes: Rift Violet, Nordic Fjord, Kyoto Mist and Hermes" width="100%" />
 
-Enable **Settings → AI / MCP** and click **Copy MCP Config** to connect Claude Desktop, Cursor, Antigravity, or Codex in seconds:
+<p align="center"><sub>Rift Violet, Nordic Fjord, Kyoto Mist and Hermes</sub></p>
+
+## MCP server
+
+Turn it on in **Settings → AI / MCP**, click **Copy MCP Config** and paste the result into your client:
 
 ```json
 {
@@ -103,42 +111,29 @@ Enable **Settings → AI / MCP** and click **Copy MCP Config** to connect Claude
 }
 ```
 
-- **Localhost only (`127.0.0.1`)** with a 256-bit Bearer token.
-- **Read-Only** by default (`uplink_list_servers`, `uplink_list_files`, `uplink_read_file`).
-- **Approve Writes** mode unlocks `uplink_write_file` and `uplink_delete_file` — every write/delete pops up an approval modal inside Uplink and captures a rollback snapshot automatically.
-- **Lockdown-aware:** Automatically returns `423 Locked` whenever Uplink is locked.
+| Mode | Tools the agent can use |
+| :--- | :--- |
+| **Read-Only** (default) | `uplink_list_servers`, `uplink_list_files`, `uplink_read_file` |
+| **Approve Writes** | The above, plus `uplink_write_file` and `uplink_delete_file`. Each call opens an approval dialog in Uplink |
 
----
+- The server listens on `127.0.0.1` only and requires a 256-bit token.
+- Agents never see passwords or SSH keys.
+- Uplink takes a rollback snapshot before an approved write.
+- While Uplink is locked, every request gets `423 Locked`.
 
-## Security & Privacy
+## Security
 
-- **Zero plaintext secrets:** Server passwords, SSH passphrases, and S3 secret keys are encrypted via your OS Keychain (`macOS Keychain` / `GNOME Keyring` / `KWallet`) and never leave the Electron main process.
-- **Hardened Electron runtime:** `sandbox: true`, `contextIsolation: true`, `nodeIntegration: false`, strict CSP, `0600` local file permissions, SSH Host-Key verification (`known_hosts.json`), and passcode brute-force cooldown.
-- **Apple Signed & Notarized:** Official Developer ID signed & Apple notarized macOS builds with automatic in-app updates.
-- **100% Opt-in Diagnostics:** Crash & error reporting is off by default and automatically scrubs usernames, emails, IPs, and tokens.
+- **Credentials** are encrypted through your OS keychain (macOS Keychain, GNOME Keyring or KWallet) and never leave the main process.
+- **SSH host keys** are verified. Uplink shows you the fingerprint before the first connection.
+- **The passcode** is stored as a salted `scrypt` hash, with a cooldown after failed attempts.
+- **The app** runs with Electron's sandbox and context isolation on, Node integration off, and a strict CSP.
+- **Crash reports** are off by default. If you turn them on, usernames, emails, IPs and tokens are removed first.
 
----
+## Feedback
 
-## Installation
-
-### macOS
-1. Download **`Uplink-0.9.3-arm64.dmg`** (Apple Silicon) or **`Uplink-0.9.3.dmg`** (Intel).
-2. Open the `.dmg` and drag **Uplink** into **Applications**.
-3. Future updates install automatically via **Settings → Updates**.
-
-### Linux (AppImage — Recommended for Auto-Updates)
-```bash
-chmod +x Uplink-0.9.3.AppImage
-./Uplink-0.9.3.AppImage
-```
-
-### Linux (Debian / Ubuntu / Mint / Pop!_OS)
-```bash
-sudo dpkg -i uplink_0.9.3_amd64.deb
-```
-
----
+Found a bug or missing something? [Open an issue](https://github.com/cyberm00n-ger/uplink-releases/issues).
 
 <div align="center">
-  <sub>Built with care by <a href="https://github.com/cyberm00n-ger">Sebastian Haas</a> · Feedback & Bug Reports welcome in <a href="https://github.com/cyberm00n-ger/uplink-releases/issues">Issues</a>.</sub>
+  <br />
+  <sub>Built by <a href="https://github.com/cyberm00n-ger">Sebastian Haas</a></sub>
 </div>
